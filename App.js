@@ -1,21 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button } from 'react-native';
-import Pagina from './Pagina';
-import Paginadois from './Pagina_dois';
+
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import HomeScreen from './components/HomeScreen';
+import PerfilScreen from './components/PerfilScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <View style={styles.Visao}>
-        <Text style={styles.text}>Meu primeiro aplicativo!</Text>
-      </View>
-      <Pagina/>
-      <View style={styles.Visao}>
-        <Paginadois/>
-      </View>
-      <Button title='Pressione' onPress={() => alert("Clicou aqui")}/>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName= 'Home'>
+        <Stack.Screen name= "Home" component={HomeScreen}/>
+        <Stack.Screen name= "Perfil" component={PerfilScreen}/>
+      </Stack.Navigator>
+    </NavigationContainer>
+    
   );
 }
 
@@ -36,3 +38,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+
+/*<View style={styles.container}>
+      <View style={styles.Visao}>
+        <Text style={styles.text}>Meu primeiro aplicativo!</Text>
+      </View>
+      <Pagina/>
+      <View style={styles.Visao}>
+        <Paginadois/>
+      </View>
+      <Button title='Pressione' onPress={() => alert("Clicou aqui")}/>
+      <StatusBar style="auto" />
+    </View>*/
